@@ -1,9 +1,8 @@
-// controllers/about.controller.js
-
 import Content from "../models/content.js";
 import path from "path";
 import fs from "fs";
 
+// == GET ==
 export const getAbout = async (req, res) => {
   try {
     const about = await Content.findAll({ where: { section: "about" } });
@@ -14,6 +13,7 @@ export const getAbout = async (req, res) => {
   }
 };
 
+// == POST ==
 export const createAbout = async (req, res) => {
   try {
     const { title, content } = req.body;
@@ -33,6 +33,7 @@ export const createAbout = async (req, res) => {
   }
 };
 
+// == DELETE ==
 export const deleteAbout = async (req, res) => {
   try {
     const { id } = req.params;

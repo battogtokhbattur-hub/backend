@@ -1,11 +1,8 @@
-import express from "express";
-import multer from "multer";
-import { getAbout, createAbout, deleteAbout } 
-  from "../controllers/about.controller.js"; // ← энд зассан
+import { Router } from "express";
+import { getAbout, createAbout, deleteAbout } from "../controllers/about.controller.js";
+import upload from "../middlewares/upload.js";
 
-const router = express.Router();
-
-const upload = multer({ dest: "uploads/" });
+const router = Router();
 
 router.get("/", getAbout);
 router.post("/", upload.single("image"), createAbout);

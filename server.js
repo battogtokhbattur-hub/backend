@@ -1,35 +1,41 @@
-// server.js (Зөв хувилбар)
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import path from "path";
-import { fileURLToPath } from "url"; // <--- Шаардлагатай импорт
 import sequelize from "./config/database.js";
-
-// ... (ROUTES импортууд) ...
+import aboutRoutes from "./routes/about.routes.js";
+import contentRoutes from "./routes/contentRoutes.js"; // ✅ ШИНЭЭР НЭМСЭН
 
 dotenv.config();
-
-// =========================
-//    ESM-д __dirname-ийг үүсгэх
-// =========================
-// 'path' болон 'fileURLToPath'-ийг импортолсны дараа, 'app'-ийг ашиглахаас өмнө хийх ёстой.
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// ... (CORS SETTINGS) ...
+app.use(
+  cors({
+    origin: "*",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+  })
+);
 
-// =========================
-//     EXPRESS SETTINGS
-// =========================
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use("/uploads", express.static("uploads"));
 
-// STATIC FILES - UPLOADS
-// ✅ Одоо __dirname тодорхойлогдсон тул асуудалгүй ажиллана.
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+// ROUTES
+app.use("/api/about", aboutRoutes);
+app.use("/api/contents", contentRoutes); // ✅ ЗӨВ
 
-// ... (бусад кодууд) ...
+app.get("/", (req, res) => res.send("Backend running!"));
+
+const startServer = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log("Database connected");
+
+    app.listen(PORT, () =>
+      console.log(`Server running at http://localhost:${PORT}`)
+    );
+  } catch (err) {
+    console.error("Error starting server:", err);
+  }
+};
+
+startServer();
