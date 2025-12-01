@@ -1,0 +1,10 @@
+import Product from "../models/Product.js";
+
+export const getAllProducts = async (req, res) => {
+  try {
+    const data = await Product.findAll();
+    res.json(data);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
